@@ -8,13 +8,20 @@ export type Permission =
   | "post:write"
   | "post:delete";
 
-// TODO: Define ROLE_PERMISSIONS mapping
-// admin: all permissions
-// editor: user:read, post:read, post:write
-// viewer: user:read, post:read
+// Defines mapping of roles to their permitted actions for RBAC authorization
+const ROLE_PERMISSIONS: Record<Session["role"], Permission[]> = {
+  admin: ["user:read", "user:write", "user:delete", "post:read", "post:write", "post:delete"],
+  editor: ["user:read", "post:read", "post:write"],
+  viewer: ["user:read", "post:read"],
+};
 
+/**
+ * Asserts whether the session role is authorized for the given permission.
+ * Throws a forbidden error if unauthorized.
+ */
 export function assertCan(session: Session, permission: Permission): void {
-  // TODO: Check if the session's role has the required permission
-  // Throw an Error with message "Forbidden: missing permission <permission>" if not
-  throw new Error("Not implemented");
+  const permissions = ROLE_PERMISSIONS[session.role];
+  if (!permissions || !permissions.includes(permission)) {
+    throw new Error(`Forbidden: missing permission ${permission}`);
+  }
 }

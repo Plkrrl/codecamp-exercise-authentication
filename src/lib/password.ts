@@ -1,11 +1,17 @@
-// TODO: Implement password hashing using bcrypt
+import bcrypt from "bcrypt";
 
+/**
+ * Hashes a plaintext password using bcrypt.
+ * Uses 10 salt rounds for secure and efficient hashing.
+ */
 export async function hashPassword(plain: string): Promise<string> {
-  // TODO: Hash the plaintext password with bcrypt (salt rounds = 10)
-  throw new Error("Not implemented");
+  return bcrypt.hash(plain, 10);
 }
 
+/**
+ * Compares a plaintext password against a hashed password.
+ * Returns true if the password matches the hash, false otherwise.
+ */
 export async function verifyPassword(plain: string, hashed: string): Promise<boolean> {
-  // TODO: Compare the plaintext password against the bcrypt hash
-  throw new Error("Not implemented");
+  return bcrypt.compare(plain, hashed);
 }

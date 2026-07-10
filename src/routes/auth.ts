@@ -1,4 +1,4 @@
-import { getUserByEmail, getUserById, deleteUser as removeUser } from "../store.js";
+import * as store from "../store.js";
 import { verifyPassword } from "../lib/password.js";
 import { createSession, getSession, deleteSession } from "../lib/session.js";
 import { assertCan } from "../lib/auth.js";
@@ -8,7 +8,7 @@ import { assertCan } from "../lib/auth.js";
  * and returns the session token along with the user profile (excluding password hash).
  */
 export async function login(input: { email: string; password: string }) {
-  const user = getUserByEmail(input.email);
+  const user = store.getUserByEmail(input.email);
   if (!user) {
     throw new Error("Invalid email or password");
   }
@@ -38,7 +38,7 @@ export function getProfile(input: { token: string }) {
   if (!session) {
     throw new Error("Forbidden: invalid session token");
   }
-  const user = getUserById(session.userId);
+  const user = store.getUserById(session.userId);
   if (!user) {
     throw new Error("User not found");
   }
@@ -55,5 +55,5 @@ export function deleteUser(input: { token: string; userId: string }) {
     throw new Error("Forbidden: invalid session token");
   }
   assertCan(session, "user:delete");
-  removeUser(input.userId);
+  store.deleteUser(input.userId);
 }

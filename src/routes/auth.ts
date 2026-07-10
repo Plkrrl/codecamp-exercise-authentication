@@ -36,7 +36,7 @@ export function logout(input: { token: string }) {
 export function getProfile(input: { token: string }) {
   const session = getSession(input.token);
   if (!session) {
-    throw new Error("Invalid session token");
+    throw new Error("Forbidden: invalid session token");
   }
   const user = getUserById(session.userId);
   if (!user) {
